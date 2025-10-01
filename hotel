@@ -1,0 +1,91 @@
+class Hotel {
+    private String hotelName;
+    private int occupiedRooms;
+    private int totalRooms;
+    private double dailyRate;
+
+    public String getHotelName() {
+        return hotelName;
+    }
+    public void setHotelName(String value) {
+        hotelName = value;
+    }
+
+    public int getOccupiedRooms() {
+        return occupiedRooms;
+    }
+    public void setOccupiedRooms(int value) {
+        if (value < 0) {
+            throw new IllegalArgumentException("Number of occupied rooms cannot be negative: " + value);
+        }
+        if (value > totalRooms) {
+            throw new IllegalArgumentException("Occupied rooms cannot exceed total rooms: " + value + " > " + totalRooms);
+        }
+        occupiedRooms = value;
+    }
+
+    public int getTotalRooms() {
+        return totalRooms;
+    }
+    public void setTotalRooms(int value) {
+        if (value <= 0) {
+            throw new IllegalArgumentException("Total rooms must be positive: " + value);}
+        if (value > 1000) {
+                throw new IllegalArgumentException("Total rooms cannot exceed 1000: " + value);
+            }
+
+        if (value < occupiedRooms) {
+            throw new IllegalArgumentException("Total rooms cannot be less than occupied rooms: " + value + " < " + occupiedRooms);
+        }
+        totalRooms = value;
+    }
+
+    public double getDailyRate() {
+        return dailyRate;
+    }
+    public void setDailyRate(double value) {
+        if (value < 0) {
+            throw new IllegalArgumentException("Daily rate cannot be negative: " + value);
+        }
+        dailyRate = value;
+    }
+
+    public double getRevenue() {
+        return occupiedRooms * dailyRate;
+    }
+
+    public double getRevenue(int days) {
+        if (days <= 0) {
+            throw new IllegalArgumentException("Number of days must be positive: " + days);
+        }
+        return occupiedRooms * dailyRate * days;
+    }
+
+    public double getOccupancyRate() {
+        if (totalRooms == 0) {
+            return 0;
+        }
+        return (double) occupiedRooms / totalRooms * 100;
+    }
+}
+
+class Program {
+    public static void main(String[] args) {
+        Hotel grandHotel = new Hotel();
+        grandHotel.setHotelName("Grand Hotel");
+        grandHotel.setTotalRooms(100);
+        grandHotel.setOccupiedRooms(75);
+        grandHotel.setDailyRate(2500.0);
+
+        double revenue = grandHotel.getRevenue();
+        double weeklyRevenue = grandHotel.getRevenue(7);
+        double occupancyRate = grandHotel.getOccupancyRate();
+
+        System.out.println("Hotel: " + grandHotel.getHotelName());
+        System.out.println("Occupied rooms: " + grandHotel.getOccupiedRooms() + " / " + grandHotel.getTotalRooms());
+        System.out.println("Daily rate: " + grandHotel.getDailyRate());
+        System.out.println("Occupancy rate: " + String.format("%.1f", occupancyRate) + "%");
+        System.out.println("Daily revenue: " + revenue);
+        System.out.println("Weekly revenue: " + weeklyRevenue);
+    }
+}
